@@ -1,0 +1,45 @@
+sequenceDiagram
+    participant U as 用户(ADMIN/MEMBER)
+    participant W as ReportGenerateWizard
+    participant S as CustomRootStore
+    participant API as CustomApiService
+    participant V as TestReportViewSet
+    participant RG as ReportGenerator
+    participant DB as PostgreSQL
+
+    U->>W: 点击「生成报告」Step1 选计划 → Step2 口径 → Step3 命名
+    W->>S: generateReport(ws, pid, {plan_id, name, remark, include_trend, include_pdf})
+    S->>API: generateTestReport(ws, pid, body)
+    API->>V: POST /test-reports/ {plan_id, name, ...}
+    V->>V: 校验 plan 属于当前项目（不存在→404）
+    V->>RG: generate_named_snapshot(user, name, remark, include_trend, include_pdf)
+    RG->>RG: aggregate()（v2 口径：total=PlanCase 数）
+    RG->>DB: create TestReport(name=..., include_trend=...)  <!-- 不走 30 分钟去重窗口 -->
+    alt include_pdf = true
+        RG->>RG: build_pdf(persist_snapshot=False)（不重复落快照）
+        RG->>DB: 回填 pdf_url
+    end
+    V-->>API: 201 {TestReport 快照}
+    API-->>S: snapshot
+    S->>API: fetchTestReports() GET /test-reports/
+    API-->>S: 报告列表（含新快照）
+    S-->>W: 刷新完成
+    W-->>U: toast「报告已生成」+ 列表可见新快照
+
+    U->>S: fetchReportDetail(ws, pid, reportId)
+    S->>API: fetchTestReportDetail(ws, pid, reportId)
+    API->>V: GET /test-reports/{pk}/
+    V-->>API: 200 快照详情（distributions/pdf_url）
+    API-->>S: snapshot detail
+    S-->>U: ReportSnapshotDetail 渲染（标注快照生成时间/生成人）
+
+    U->>U: 下载 PDF → window.open(pdf_url)（已有 pdf_url 直接打开，不落新快照）
+
+    U->>S: deleteReport(ws, pid, reportId)（二次确认后）
+    S->>API: deleteTestReport(ws, pid, reportId)
+    API->>V: DELETE /test-reports/{pk}/ → perform_destroy
+    V->>DB: instance.delete(soft=False) 物理删除
+    V-->>API: 204
+    API-->>S: 204
+    S->>API: fetchTestReports() 刷新列表
+    S-->>U: 列表移除该行

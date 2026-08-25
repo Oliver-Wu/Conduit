@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant FE as 前端页面
+    participant API as DRF ViewSet
+    participant RG as ReportGenerator
+    participant IB as IssueBridge
+    participant DB as PostgreSQL
+
+    FE->>API: POST /test-plans/{pid}/cases/ {case_ids:[...], assigned_to?}
+    API->>DB: 批量创建 PlanCase（unique_together 幂等跳过）
+    API-->>FE: 201 [PlanCase{id,case_id,assigned_to}]
+
+    FE->>API: POST /test-plans/{pid}/executions/ {executions:[{case_id,result,comment}]}
+    API->>DB: 批量创建 TestExecution（executed_at=首次创建）
+    API->>RG: aggregate() + snapshot(user)
+    RG->>DB: 校验去重窗口 → 创建 TestReport 快照
+    API-->>FE: 201 [TestExecution{id,case_id,result,executed_at}]
+
+    FE->>API: GET /test-plans/{pid}/report/
+    API->>RG: aggregate()
+    RG->>DB: 读 PlanCase / TestExecution / TestReport 快照
+    RG-->>API: {total,executed,progress,pass_rate,passed,failed,...,trend,distributions}
+    API-->>FE: 200 metrics
+
+    FE->>API: POST /test-executions/{id}/raise-defect/
+    API->>IB: create_bug()
+    IB->>DB: 创建 Issue + issue_activity + model_activity(Webhook)
+    API->>DB: 更新 TestExecution.linked_issue
+    API-->>FE: 201 {issue_id, linked_issue_id}

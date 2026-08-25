@@ -1,0 +1,95 @@
+classDiagram
+    class TestPlan {
+        +UUID id
+        +UUID project_id
+        +str name
+        +str description
+        +date start_date
+        +date end_date
+        +UUID owner_id
+        +UUID cycle_id
+        +UUID module_id
+        +int progress
+        +get_assigned_count() int
+        +get_executed_count() int
+        +latest_report() TestReport
+    }
+    class PlanCase {
+        +UUID id
+        +UUID plan_id
+        +UUID case_id
+        +UUID added_by_id
+        +UUID assigned_to_id
+        +int sort_order
+        +datetime created_at
+    }
+    class TestCase {
+        +UUID id
+        +UUID project_id
+        +str title
+        +str preconditions
+        +list steps
+        +str expected_result
+        +str priority
+        +str case_type
+        +UUID folder_id
+        +UUID module_id
+        +str version
+        +bool archived
+    }
+    class TestSuiteFolder {
+        +UUID id
+        +UUID project_id
+        +UUID parent_id
+        +str name
+    }
+    class TestCaseLabel {
+        +UUID id
+        +UUID case_id
+        +str label
+    }
+    class TestExecution {
+        +UUID id
+        +UUID plan_id
+        +UUID case_id
+        +UUID executed_by_id
+        +str result
+        +str comment
+        +UUID linked_issue_id
+        +datetime executed_at
+    }
+    class TestReport {
+        +UUID id
+        +UUID plan_id
+        +UUID generated_by_id
+        +datetime generated_at
+        +float pass_rate
+        +int total
+        +int passed
+        +int failed
+        +int blocked
+        +int skipped
+        +int na
+        +str pdf_url
+        +dict distributions
+    }
+    class ReportGenerator {
+        +TestPlan plan
+        +aggregate() dict
+        +snapshot(user) TestReport
+        +build_pdf(user) str
+    }
+    class IssueBridge {
+        +TestExecution execution
+        +create_bug() UUID
+    }
+
+    TestPlan "1" --> "many" PlanCase
+    TestCase "1" --> "many" PlanCase
+    TestPlan "1" --> "many" TestExecution
+    TestCase "1" --> "many" TestExecution
+    TestPlan "1" --> "many" TestReport
+    TestExecution "1" --> "1" IssueBridge : raise_defect
+    TestPlan "1" --> "1" ReportGenerator : aggregate
+    TestCase "1" --> "many" TestCaseLabel
+    TestSuiteFolder "1" --> "many" TestCase

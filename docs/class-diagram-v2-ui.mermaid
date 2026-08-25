@@ -1,0 +1,109 @@
+classDiagram
+    direction LR
+
+    %% ===== 后端 =====
+    class TestReport {
+        +UUID id
+        +FK plan
+        +FK generated_by
+        +DateTime generated_at
+        +CharField name  "新增：报告名称（可空，默认''）"
+        +TextField remark  "新增：备注（可空）"
+        +BooleanField include_trend  "新增：包含趋势折线（默认 True）"
+        +FloatField pass_rate
+        +PositiveIntegerField total
+        +PositiveIntegerField passed
+        +PositiveIntegerField failed
+        +PositiveIntegerField blocked
+        +PositiveIntegerField skipped
+        +PositiveIntegerField na
+        +CharField pdf_url
+        +JSONField distributions
+        +__str__() str
+    }
+
+    class ReportGenerator {
+        +TestPlan plan
+        +latest_report() TestReport
+        +aggregate() dict
+        +snapshot(user, pdf_url, name) TestReport  "改造：name 参数 + 默认名"
+        +generate_named_snapshot(user, name, remark, include_trend, include_pdf) TestReport  "新增：不走去重窗口"
+        +build_pdf(user, persist_snapshot) str  "改造：persist_snapshot=False 不落快照"
+        +coverage_by_module() list
+    }
+
+    class TestReportSerializer {
+        +CharField name  "required=False"
+        +TextField remark  "required=False"
+        +BooleanField include_trend  "required=False, default=True"
+        +SerializerMethodField display_name  "旧数据回退 plan.name + generated_at"
+        +CharField plan_name  "source=plan.name, read_only"
+        +CharField generated_by_email  "source=generated_by.email, read_only"
+        +get_display_name(obj) str
+    }
+
+    class TestReportViewSet {
+        +get_queryset()
+        +create(request) Response  "新增：POST /test-reports/ → 201"
+        +perform_destroy(instance)  "新增：instance.delete(soft=False) 物理删除"
+    }
+
+    TestReportViewSet --> ReportGenerator : 手动生成/删除时调用
+    ReportGenerator --> TestReport : create / update
+    TestReportSerializer --> TestReport : serialize
+
+    %% ===== 前端 service / store =====
+    class CustomApiService {
+        +generateTestReport(ws, pid, body) Promise  "新增：POST test-reports/"
+        +fetchTestReportDetail(ws, pid, reportId) Promise  "新增：GET test-reports/{pk}/"
+        +deleteTestReport(ws, pid, reportId) Promise  "新增：DELETE test-reports/{pk}/"
+        +fetchTestReports(ws, pid, planId?) Promise  "已有：GET test-reports/?plan="
+    }
+
+    class CustomRootStore {
+        +DataListStore reportSnapshots  "已有"
+        +DataObjectStore reportDetail  "新增"
+        +generateReport(ws, pid, body) Promise  "新增"
+        +deleteReport(ws, pid, reportId) Promise  "新增"
+        +fetchReportDetail(ws, pid, reportId) Promise  "新增"
+        +refreshAfterExecution(ws, pid, planId)  "改造：追加 fetchReportSnapshots"
+    }
+
+    CustomRootStore --> CustomApiService : 调用
+    CustomRootStore --> DataListStore
+    CustomRootStore --> DataObjectStore
+
+    %% ===== 前端组件 =====
+    class TestPageHeader {
+        +props title, action, extra?
+    }
+
+    class ReportListSection {
+        +props workspaceSlug, projectId, canWrite
+        +onOpen(row)  "打开快照详情"
+        +onDownloadPdf(row)  "有 pdf_url 直接打开"
+        +onDelete(row)  "二次确认后物理删除"
+    }
+
+    class ReportGenerateWizard {
+        +props open, workspaceSlug, projectId, plans, defaultPlanId, onClose, onGenerated
+        +int step  "1 选计划 / 2 口径 / 3 命名"
+        +defaultName() str  "{plan.name} {YYYY-MM-DD HH:mm} 报告"
+    }
+
+    class ReportSnapshotDetail {
+        +props snapshot, workspaceSlug, projectId, snapshots
+        +renderMetrics()  "复用指标卡 + Charts"
+    }
+
+    class MiniTrendSparkline {
+        +props points
+    }
+
+    TestPageHeader --> ReportListSection : 页头主按钮
+    ReportListSection --> ReportGenerateWizard : 触发生成
+    ReportListSection --> ReportSnapshotDetail : 打开详情
+    ReportSnapshotDetail --> MiniTrendSparkline : 迷你趋势
+    ReportListSection --> CustomRootStore : generateReport / deleteReport / fetchReportDetail
+    ReportGenerateWizard --> CustomRootStore : generateReport
+    ReportSnapshotDetail --> CustomRootStore : fetchReportDetail

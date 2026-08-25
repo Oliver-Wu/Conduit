@@ -1,0 +1,26 @@
+{
+  "resource": {
+    "title": "Resource Management",
+    "members": "Members",
+    "skills": "Skill profiles",
+    "matrix": "Allocation matrix",
+    "capacity": "Capacity planning",
+    "skill": "Skill",
+    "skillCategory": "Skill category",
+    "proficiency": "Proficiency",
+    "role": "Role",
+    "availableDays": "Available days",
+    "occupiedDays": "Occupied days",
+    "leaveDays": "Leave days",
+    "allocationPct": "Allocation %",
+    "totalLoad": "Total load",
+    "status": "Status",
+    "overload": "Overloaded",
+    "idle": "Idle",
+    "normal": "Normal",
+    "newSkill": "New skill",
+    "newMemberSkill": "Maintain skill profile",
+    "newCapacity": "Maintain capacity",
+    "heatmap": "Capacity heatmap"
+  }
+}

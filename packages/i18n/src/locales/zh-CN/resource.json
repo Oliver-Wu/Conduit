@@ -1,0 +1,26 @@
+{
+  "resource": {
+    "title": "资源管理",
+    "members": "成员",
+    "skills": "技能档案",
+    "matrix": "分配矩阵",
+    "capacity": "产能规划",
+    "skill": "技能",
+    "skillCategory": "技能分类",
+    "proficiency": "熟练度",
+    "role": "角色",
+    "availableDays": "可用人天",
+    "occupiedDays": "占用人天",
+    "leaveDays": "休假人天",
+    "allocationPct": "分配比例",
+    "totalLoad": "总负荷",
+    "status": "状态",
+    "overload": "过载",
+    "idle": "闲置",
+    "normal": "正常",
+    "newSkill": "新建技能",
+    "newMemberSkill": "维护技能档案",
+    "newCapacity": "维护产能",
+    "heatmap": "产能热力图"
+  }
+}
