@@ -164,3 +164,17 @@ Please read [CONTRIBUTING.md](https://github.com/makeplane/plane/blob/master/CON
 ## License
 
 This project is licensed under the [GNU Affero General Public License v3.0](https://github.com/makeplane/plane/blob/master/LICENSE.txt).
+
+## 🧪 演示账号（Demo Accounts）
+
+本 fork 内置以下演示账号，用于快速体验**测试管理模块（Test Management）**。启动后访问 `http://localhost:3000`，选择「邮箱密码登录」即可。
+
+| 职能 | 邮箱 | 密码 | 项目角色 |
+| --- | --- | --- | --- |
+| 管理员 | admin@plane.local | `Plane@2026!Demo` | ADMIN（两个演示项目均为管理员） |
+| 产品经理 | pm@plane.local | `Plane@2026!Demo` | MEMBER |
+| 项目经理 | po@plane.local | `Plane@2026!Demo` | MEMBER |
+| 开发工程师 | dev@plane.local | `Plane@2026!Demo` | MEMBER |
+| 测试工程师 | qa@plane.local | `Plane@2026!Demo` | MEMBER |
+
+> **说明**：Plane 仅有三种项目级角色（ADMIN / MEMBER / GUEST）。四个职能账号均为 MEMBER（可写），管理员为 ADMIN；差异体现在显示名与邮箱，而非系统权限划分。演示密码仅用于本地体验，请勿用于生产环境。
