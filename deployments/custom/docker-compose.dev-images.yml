@@ -1,0 +1,18 @@
+# Plane Fork 本地 dev —— 复用现成 API 镜像（避免拉取 python:3.12.5-alpine 构建）
+# 背景：Dockerfile.dev FROM python:3.12.5-alpine 本地无此镜像且 registry 网络受限；
+#       code-api:latest 为本机已有 Plane API 镜像（QA 已验证挂载 /code 跑通全部端点）。
+# 用法：docker compose -p plane-fork-dev -f docker-compose-local.yml \
+#         -f deployments/custom/docker-compose.dev-override.yml \
+#         -f deployments/custom/docker-compose.dev-images.yml up -d --no-build
+services:
+  api:
+    image: code-api:latest
+
+  worker:
+    image: code-api:latest
+
+  beat-worker:
+    image: code-api:latest
+
+  migrator:
+    image: code-api:latest

@@ -1,0 +1,26 @@
+# Plane Fork 自研模块部署增量（合并覆盖，不覆盖主 compose）
+#
+# 用法（与主编排合并，jenkins-connector 作为附加服务加入）：
+#   docker compose -f docker-compose.yml -f deployments/custom/docker-compose.custom.yml up -d
+#
+# 说明：
+# - 主应用 Dockerfile / 服务定义以 Fork 根 docker-compose.yml 为准，此处只补增量；
+# - jenkins-connector 是独立 FastAPI 容器，仅接受主应用 proxy 用内部 token 转发，
+#   不直接暴露公网端口（如需调试可临时映射 8080）；
+# - 主应用通过环境变量 JENKINS_CONNECTOR_URL / JENKINS_SERVICE_TOKEN 与其通信；
+# - DEFAULT_TENANT_ID / TIME_ZONE=Asia/Shanghai 等写入 apps/api/.env 即可生效
+#   （settings/common.py 已支持 env 覆盖）。
+services:
+  jenkins-connector:
+    container_name: jenkins-connector
+    build:
+      context: ../../services/jenkins-connector
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      JENKINS_SERVICE_TOKEN: ${JENKINS_SERVICE_TOKEN:-change-me-in-prod}
+      JENKINS_CONNECTOR_POLL_INTERVAL: ${JENKINS_CONNECTOR_POLL_INTERVAL:-30}
+      JENKINS_REQUEST_TIMEOUT: ${JENKINS_REQUEST_TIMEOUT:-15}
+      REDIS_URL: redis://plane-redis:6379/1
+    depends_on:
+      - plane-redis

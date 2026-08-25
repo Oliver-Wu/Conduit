@@ -1,0 +1,17 @@
+{# 测试报告邮件（简体中文） #}
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <body style="font-family: -apple-system, 'PingFang SC', sans-serif; color: #1f2329;">
+    <p>您好，</p>
+    <p>
+      「{{ plan_name }}」测试报告已生成，通过率 {{ pass_rate }}%，失败 {{ failed }} 条。
+      请于平台查看详情或下载 PDF。
+    </p>
+    <p>
+      <a href="{{ report_url }}" style="background:#3370ff;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;">
+        查看报告
+      </a>
+    </p>
+    <p style="color:#8f959e;font-size:12px;">本邮件由测试管理模块自动发送。</p>
+  </body>
+</html>

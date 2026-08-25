@@ -1,0 +1,28 @@
+# Plane Fork 本地 dev 端口覆盖
+# 说明：本机 aiops-* / web 容器已停止，端口已释放，故 dev 栈恢复使用标准端口。
+# 保留 !override 显式声明，避免将来与新环境冲突时忘记改回。
+# 用法（与本地 dev 主编排合并）：
+#   docker compose -p plane-fork-dev -f docker-compose-local.yml \
+#     -f deployments/custom/docker-compose.dev-override.yml up -d --no-build
+services:
+  plane-redis:
+    ports: !override
+      - "6379:6379"
+
+  plane-mq:
+    ports: !override
+      - "5672:5672"
+      - "15672:15672"
+
+  plane-minio:
+    ports: !override
+      - "9000:9000"
+      - "9090:9090"
+
+  plane-db:
+    ports: !override
+      - "5432:5432"
+
+  api:
+    ports: !override
+      - "8000:8000"
