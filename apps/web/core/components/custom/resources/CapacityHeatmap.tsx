@@ -42,7 +42,7 @@ export const CapacityHeatmap = ({ workspaceSlug, projectId }: CapacityHeatmapPro
           <div
             key={c.id}
             title={`${c.member_email} ${c.start_date}~${c.end_date}`}
-            className="flex h-16 w-16 items-center justify-center rounded text-xs font-medium text-white"
+            className="flex h-16 w-16 items-center justify-center rounded text-xs font-medium text-on-color"
             style={{ backgroundColor: heatColor(c.occupied_days, c.available_days) }}
           >
             {c.available_days}d

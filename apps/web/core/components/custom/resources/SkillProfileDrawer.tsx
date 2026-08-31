@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -36,8 +37,8 @@ export const SkillProfileDrawer = ({ open, member, onClose }: SkillProfileDrawer
         </div>
         <div className="mt-4 text-sm font-semibold text-foreground">{t("resource.skills")}</div>
         <div className="mt-2 space-y-3">
-          {(member?.skills || []).map((s, i) => (
-            <div key={i} className="rounded border border-subtle p-3">
+          {(member?.skills || []).map((s) => (
+            <div key={`${s.skill}-${s.role}`} className="rounded border border-subtle p-3">
               <div className="flex items-center justify-between">
                 <span className="rounded bg-surface-3 px-2 py-0.5 text-xs text-foreground">{s.skill}</span>
                 <span className="text-xs text-secondary">{s.role}</span>
@@ -45,8 +46,9 @@ export const SkillProfileDrawer = ({ open, member, onClose }: SkillProfileDrawer
               <div className="mt-2 flex items-center gap-0.5">
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <span
+                    // eslint-disable-next-line react/no-array-index-key -- fixed 5-dot rating; items have no identity
                     key={idx}
-                    className={`h-2 w-2 rounded-full ${idx < s.proficiency ? "bg-primary-500" : "bg-surface-3"}`}
+                    className={`h-2 w-2 rounded-full ${idx < s.proficiency ? "bg-accent-primary" : "bg-surface-3"}`}
                   />
                 ))}
               </div>

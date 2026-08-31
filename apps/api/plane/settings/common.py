@@ -112,10 +112,8 @@ INSTALLED_APPS = [
     "plane.license",
     "plane.api",
     "plane.authentication",
-    # 自研模块：测试管理 / 资源管理 / 集成（Jenkins）
+    # 自研模块：测试管理
     "plane.testmanagement",
-    "plane.resource",
-    "plane.integrations",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -303,12 +301,6 @@ try:
     )
 except (ValueError, TypeError):  # pragma: no cover - 环境变量非法时回退
     DEFAULT_TENANT_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
-
-# Jenkins 连接器（独立服务）内部转发配置
-JENKINS_SERVICE_TOKEN = os.environ.get("JENKINS_SERVICE_TOKEN", "")
-JENKINS_CONNECTOR_URL = os.environ.get(
-    "JENKINS_CONNECTOR_URL", "http://jenkins-connector:8080"
-)
 
 # Default Auto Field
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
