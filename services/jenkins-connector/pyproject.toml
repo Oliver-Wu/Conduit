@@ -1,0 +1,20 @@
+[project]
+name = "plane-jenkins-connector"
+version = "1.0.0"
+description = "Plane Fork 的 Jenkins 集成连接器（独立 FastAPI 服务）"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.29,<1.0",
+    "python-jenkins>=1.8,<2.0",
+    "httpx>=0.27,<1.0",
+    "pydantic>=2.6,<3.0",
+    "redis>=5.0,<6.0",
+]
+
+[tool.setuptools]
+packages = ["app"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
