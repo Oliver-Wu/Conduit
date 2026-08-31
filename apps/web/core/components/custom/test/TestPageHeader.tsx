@@ -37,8 +37,8 @@ export const PrimaryActionButton = ({ onClick, label, disabled, tooltip }: Prima
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center gap-1.5 rounded bg-primary-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-primary-600 ${
-        disabled ? "cursor-not-allowed opacity-50 hover:bg-primary-500" : ""
+      className={`inline-flex items-center gap-1.5 rounded bg-accent-primary px-3 py-1.5 text-xs font-medium text-on-color hover:bg-accent-primary/80 ${
+        disabled ? "cursor-not-allowed opacity-50 hover:bg-accent-primary" : ""
       }`}
     >
       <PlusIcon />

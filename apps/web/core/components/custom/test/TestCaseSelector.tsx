@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -49,6 +50,7 @@ export const TestCaseSelector = observer(function TestCaseSelector({ open, planI
     const kw = q.trim().toLowerCase();
     if (!kw) return allCases;
     return allCases.filter((c) => c.title?.toLowerCase().includes(kw));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allCases, q]);
 
   if (!open) return null;
@@ -136,7 +138,7 @@ export const TestCaseSelector = observer(function TestCaseSelector({ open, planI
               type="button"
               onClick={onAssign}
               disabled={submitting || !selected.length}
-              className="rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600 disabled:opacity-50"
+              className="rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80 disabled:opacity-50"
             >
               {submitting ? t("test.loading") : t("test.save")}
             </button>

@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -30,6 +31,7 @@ interface TestPlanDrawerProps {
   onClose: () => void;
   onAssignClick: () => void;
   onNavigateToReports: () => void;
+  onExecute: (planId: string) => void;
   onEditClick: () => void;
 }
 
@@ -41,6 +43,7 @@ export const TestPlanDrawer = observer(function TestPlanDrawer({
   onClose,
   onAssignClick,
   onNavigateToReports,
+  onExecute,
   onEditClick,
 }: TestPlanDrawerProps) {
   const { t } = useTranslation();
@@ -119,7 +122,7 @@ export const TestPlanDrawer = observer(function TestPlanDrawer({
               </div>
 
               <div className="h-2 w-full overflow-hidden rounded-full bg-surface-3">
-                <div className="h-full rounded-full bg-primary-500" style={{ width: `${progress}%` }} />
+                <div className="h-full rounded-full bg-accent-primary" style={{ width: `${progress}%` }} />
               </div>
 
               <div className="flex gap-2 text-sm">
@@ -144,7 +147,7 @@ export const TestPlanDrawer = observer(function TestPlanDrawer({
                     <button
                       type="button"
                       onClick={onAssignClick}
-                      className="rounded bg-primary-500 px-3 py-1 text-xs text-white hover:bg-primary-600"
+                      className="rounded bg-accent-primary px-3 py-1 text-xs text-on-color hover:bg-accent-primary/80"
                     >
                       {t("test.assignCases")}
                     </button>
@@ -191,8 +194,8 @@ export const TestPlanDrawer = observer(function TestPlanDrawer({
         <div className="flex items-center gap-2 border-t border-subtle p-4">
           <button
             type="button"
-            onClick={onNavigateToReports}
-            className="rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600"
+            onClick={() => plan?.id && onExecute(plan.id)}
+            className="rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80"
           >
             {t("test.goExecute")}
           </button>

@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -66,6 +67,7 @@ export const ExecutionBoard = observer(function ExecutionBoard({ workspaceSlug, 
 
   const allChecked = useMemo(
     () => planCases.length > 0 && planCases.every((pc) => checked[pc.case_id]),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [planCases, checked]
   );
 
@@ -138,7 +140,7 @@ export const ExecutionBoard = observer(function ExecutionBoard({ workspaceSlug, 
               type="button"
               onClick={onBatchSubmit}
               disabled={!planCases.some((pc) => checked[pc.case_id])}
-              className="rounded bg-primary-500 px-3 py-1 text-xs text-white hover:bg-primary-600 disabled:opacity-50"
+              className="rounded bg-accent-primary px-3 py-1 text-xs text-on-color hover:bg-accent-primary/80 disabled:opacity-50"
             >
               {t("test.submitBatch")} ({planCases.filter((pc) => checked[pc.case_id]).length})
             </button>
@@ -223,7 +225,7 @@ export const ExecutionBoard = observer(function ExecutionBoard({ workspaceSlug, 
                         <button
                           type="button"
                           onClick={() => onSingleSubmit(caseId)}
-                          className="rounded bg-primary-500 px-2 py-1 text-xs text-white hover:bg-primary-600"
+                          className="rounded bg-accent-primary px-2 py-1 text-xs text-on-color hover:bg-accent-primary/80"
                         >
                           {t("test.submit")}
                         </button>

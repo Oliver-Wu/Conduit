@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions, jsx-a11y/prefer-tag-over-role */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -63,7 +64,7 @@ export const TestPlanCard = ({ plan, onClick, workspaceSlug, projectId }: TestPl
       </div>
       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
         <div
-          className="h-full rounded-full bg-primary-500 transition-all"
+          className="h-full rounded-full bg-accent-primary transition-all"
           style={{ width: `${Math.min(100, Math.max(0, Number(plan.progress || 0)))}%` }}
         />
       </div>

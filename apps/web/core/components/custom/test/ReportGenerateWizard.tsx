@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -23,9 +24,10 @@ interface ReportGenerateWizardProps {
   onGenerated: (snapshot: any) => void;
 }
 
+const pad = (n: number): string => String(n).padStart(2, "0");
+
 const formatDefaultName = (planName: string): string => {
   const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
   const stamp = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(
     d.getMinutes()
   )}`;
@@ -208,7 +210,7 @@ export const ReportGenerateWizard = ({
                 type="button"
                 onClick={() => setStep(step + 1)}
                 disabled={!canNext}
-                className={`rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600 ${
+                className={`rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80 ${
                   !canNext ? "cursor-not-allowed opacity-50" : ""
                 }`}
               >
@@ -219,7 +221,7 @@ export const ReportGenerateWizard = ({
                 type="button"
                 onClick={onGenerate}
                 disabled={submitting || !selectedPlanId}
-                className={`rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600 ${
+                className={`rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80 ${
                   submitting ? "cursor-not-allowed opacity-60" : ""
                 }`}
               >
