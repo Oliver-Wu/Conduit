@@ -231,6 +231,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/test/cases/page.tsx"
           ),
           route(
+            ":workspaceSlug/projects/:projectId/test/execution",
+            "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/test/execution/page.tsx"
+          ),
+          route(
             ":workspaceSlug/projects/:projectId/test/reports",
             "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/test/reports/page.tsx"
           ),

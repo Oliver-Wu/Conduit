@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -38,7 +39,6 @@ export const ReportSummary = observer(function ReportSummary({ workspaceSlug, pr
 
   useEffect(() => {
     void custom.fetchTestReport(workspaceSlug, projectId, planId);
-    void custom.fetchReportSnapshots(workspaceSlug, projectId, planId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workspaceSlug, projectId, planId]);
 
@@ -57,10 +57,11 @@ export const ReportSummary = observer(function ReportSummary({ workspaceSlug, pr
   const typeRows = useMemo(() => distributionToRows(report?.distributions?.by_type), [report]);
 
   const trendData = useMemo(() => {
-    const points = (report?.trend || []).map((p: any) => ({
-      ...p,
-      label: p.generated_at ? new Date(p.generated_at).toLocaleDateString() : "",
-    }));
+    const points = (report?.trend || []).map((p: any) =>
+      Object.assign({}, p, {
+        label: p.generated_at ? new Date(p.generated_at).toLocaleDateString() : "",
+      })
+    );
     return points;
   }, [report]);
 

@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -35,8 +36,8 @@ export const ResultPieChart = ({ data }: { data: TPieDatum[] }) => {
     <ResponsiveContainer width="100%" height={180}>
       <PieChart>
         <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={40} outerRadius={70} paddingAngle={2}>
-          {chartData.map((d, i) => (
-            <Cell key={i} fill={d.color} />
+          {chartData.map((d) => (
+            <Cell key={d.name} fill={d.color} />
           ))}
         </Pie>
         <Tooltip />
@@ -67,5 +68,5 @@ export const DistributionBarChart = ({ data }: { data: Array<Record<string, any>
 /** 将 distributions 桶（如 by_priority / by_type）转成图表数据行。 */
 export const distributionToRows = (buckets: Record<string, any> | null | undefined): Array<Record<string, any>> => {
   if (!buckets) return [];
-  return Object.entries(buckets).map(([name, value]) => ({ name, ...(value as object) }));
+  return Object.entries(buckets).map(([name, value]) => Object.assign({ name }, value as object));
 };

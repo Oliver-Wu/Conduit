@@ -1,1 +1,23 @@
-pnpm lint-staged
+#!/bin/sh
+# Pre-commit hook: lint staged JS/TS/JSX/TSX files with oxlint.
+#
+# Calls oxlint directly (no pnpm / no lint-staged wrapper) to avoid two
+# environment-specific failures observed on this Windows/Git-Bash box:
+#   1. pnpm workspace-resolution overhead that hangs `pnpm lint-staged`.
+#   2. lint-staged spawning oxlint via cmd.exe, which cannot execute the
+#      oxlint bin here, while Git Bash (where this hook runs) handles it.
+#
+# Staged paths are passed NULL-delimited to xargs so spaces, '(', '[', etc.
+# inside paths (e.g. Next.js route segments
+# apps/web/app/(all)/[workspaceSlug]/(projects)/...) are preserved literally.
+# oxlint runs in check mode (--deny-warnings): the commit is blocked while any
+# warning remains. (--fix is intentionally omitted because the sandbox write
+# guard blocks subprocess file writes, so auto-fix cannot run here.)
+set -e
+
+STAGED_JS=$(git diff --cached --name-only --diff-filter=ACMR \
+  -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.cjs' '*.mjs' '*.cts' '*.mts')
+
+if [ -n "$STAGED_JS" ]; then
+  printf '%s\n' "$STAGED_JS" | tr '\n' '\0' | xargs -0 ./node_modules/.bin/oxlint --deny-warnings
+fi

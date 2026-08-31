@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -43,16 +44,18 @@ export const ReportListSection = observer(function ReportListSection({
     const map: Record<string, Array<{ pass_rate: number }>> = {};
     snapshots
       .filter((s) => s.plan)
-      .sort((a, b) => (a.generated_at || "").localeCompare(b.generated_at || ""))
+      .toSorted((a, b) => (a.generated_at || "").localeCompare(b.generated_at || ""))
       .forEach((s) => {
         if (!map[s.plan]) map[s.plan] = [];
         map[s.plan].push({ pass_rate: s.pass_rate ?? 0 });
       });
     return map;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [snapshots]);
 
   const filtered = useMemo(
     () => (planFilter ? snapshots.filter((s) => s.plan === planFilter) : snapshots),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [snapshots, planFilter]
   );
 

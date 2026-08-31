@@ -94,7 +94,7 @@ export const TestCasesView = observer(({ workspaceSlug, projectId }: TestCasesVi
             <button
               type="button"
               onClick={onOpenCreate}
-              className="mt-3 rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600"
+              className="mt-3 rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80"
             >
               {t("test.newCase")}
             </button>
@@ -124,6 +124,8 @@ export const TestCasesView = observer(({ workspaceSlug, projectId }: TestCasesVi
       <TestCaseDrawer
         open={custom.testCaseUI.drawerOpen}
         caseObj={selectedCase}
+        workspaceSlug={workspaceSlug}
+        projectId={projectId}
         onClose={() => custom.testCaseUI.setDrawerOpen(false)}
       />
     </div>

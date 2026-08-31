@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import i18n from "i18next";
+import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 import ICU from "i18next-icu";
 import resourcesToBackend from "i18next-resources-to-backend";
@@ -14,7 +14,7 @@ import { NAMESPACES, DEFAULT_NAMESPACE } from "../constants/namespaces";
 import type { i18n as I18nInstance } from "i18next";
 import type { TLanguage } from "../types";
 
-export const i18nInstance: I18nInstance = i18n.createInstance();
+export const i18nInstance: I18nInstance = createInstance();
 
 i18nInstance
   .use(ICU)

@@ -53,7 +53,7 @@ export const PlanListView = ({ plans, canWrite, onRowClick, onEdit, onDelete }: 
                 <div className="flex items-center gap-2">
                   <div className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-3">
                     <div
-                      className="h-full rounded-full bg-primary-500"
+                      className="h-full rounded-full bg-accent-primary"
                       style={{ width: `${Math.min(100, Math.max(0, Number(p.progress || 0)))}%` }}
                     />
                   </div>

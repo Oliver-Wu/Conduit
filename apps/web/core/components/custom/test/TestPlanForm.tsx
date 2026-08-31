@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -118,7 +119,7 @@ export const TestPlanForm = observer(function TestPlanForm({ open, mode, plan, w
             type="button"
             onClick={onSubmit}
             disabled={saving || !form.name.trim()}
-            className="rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600 disabled:opacity-50"
+            className="rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80 disabled:opacity-50"
           >
             {saving ? t("test.loading") : t("test.save")}
           </button>

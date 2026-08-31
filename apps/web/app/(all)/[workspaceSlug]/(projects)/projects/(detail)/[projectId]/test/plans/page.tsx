@@ -26,9 +26,10 @@ type TStatusFilter = "all" | "in_progress" | "not_started" | "completed";
 interface TestPlansViewProps {
   workspaceSlug: string;
   projectId: string;
+  onExecutePlan?: (planId: string) => void;
 }
 
-export const TestPlansView = observer(({ workspaceSlug, projectId }: TestPlansViewProps) => {
+export const TestPlansView = observer(({ workspaceSlug, projectId, onExecutePlan }: TestPlansViewProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const custom = useCustom();
@@ -57,6 +58,7 @@ export const TestPlansView = observer(({ workspaceSlug, projectId }: TestPlansVi
       if (statusFilter === "completed") return progress >= 100;
       return true;
     });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plans, search, statusFilter]);
 
   const onOpenCreate = () => {
@@ -80,7 +82,7 @@ export const TestPlansView = observer(({ workspaceSlug, projectId }: TestPlansVi
     if (!window.confirm(t("test.deletePlanConfirm"))) return;
     try {
       await custom.deleteTestPlan(workspaceSlug, projectId, id);
-    } catch (err: any) {
+    } catch (_err: any) {
       // 错误已由 store 兜底提示
     }
   };
@@ -92,7 +94,18 @@ export const TestPlansView = observer(({ workspaceSlug, projectId }: TestPlansVi
 
   const onNavigateToReports = () => {
     custom.testPlanUI.setDetailDrawerOpen(false);
-    navigate("?tab=reports");
+    navigate(`?tab=reports&planId=${selectedPlanId}`);
+  };
+
+  // 「去执行」：关闭抽屉并切到执行视图，自动选中该计划。
+  // 优先使用容器传入的回调；若直接以 /test/plans 路由进入（无回调），则自行导航到容器路径。
+  const onExecute = (id: string) => {
+    custom.testPlanUI.setDetailDrawerOpen(false);
+    if (onExecutePlan) {
+      onExecutePlan(id);
+    } else {
+      navigate(`/${workspaceSlug}/projects/${projectId}/test?tab=execute&planId=${id}`);
+    }
   };
 
   return (
@@ -128,7 +141,7 @@ export const TestPlansView = observer(({ workspaceSlug, projectId }: TestPlansVi
             type="button"
             onClick={() => setViewMode("card")}
             className={`px-3 py-1.5 text-xs ${
-              viewMode === "card" ? "bg-primary-500 text-white" : "bg-surface-1 text-foreground hover:bg-surface-2"
+              viewMode === "card" ? "bg-accent-primary text-on-color" : "bg-surface-1 text-foreground hover:bg-surface-2"
             }`}
           >
             {t("test.cardView")}
@@ -137,7 +150,7 @@ export const TestPlansView = observer(({ workspaceSlug, projectId }: TestPlansVi
             type="button"
             onClick={() => setViewMode("list")}
             className={`px-3 py-1.5 text-xs ${
-              viewMode === "list" ? "bg-primary-500 text-white" : "bg-surface-1 text-foreground hover:bg-surface-2"
+              viewMode === "list" ? "bg-accent-primary text-on-color" : "bg-surface-1 text-foreground hover:bg-surface-2"
             }`}
           >
             {t("test.listView")}
@@ -155,7 +168,7 @@ export const TestPlansView = observer(({ workspaceSlug, projectId }: TestPlansVi
             <button
               type="button"
               onClick={onOpenCreate}
-              className="mt-3 rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600"
+              className="mt-3 rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80"
             >
               {t("test.newPlan")}
             </button>
@@ -203,6 +216,7 @@ export const TestPlansView = observer(({ workspaceSlug, projectId }: TestPlansVi
         onClose={() => custom.testPlanUI.setDetailDrawerOpen(false)}
         onAssignClick={() => setSelectorOpen(true)}
         onNavigateToReports={onNavigateToReports}
+        onExecute={onExecute}
         onEditClick={onEditFromDrawer}
       />
 

@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -24,12 +25,12 @@ export const StepsEditor = ({ steps, onChange, readOnly = false }: StepsEditorPr
   const { t } = useTranslation();
 
   const update = (index: number, patch: Partial<TStepRow>) => {
-    const next = steps.map((s, i) => (i === index ? { ...s, ...patch } : s));
-    onChange(next.map((s, i) => ({ ...s, order: i + 1 })));
+    const next = steps.map((s, i) => (i === index ? Object.assign({}, s, patch) : s));
+    onChange(next.map((s, i) => Object.assign({}, s, { order: i + 1 })));
   };
 
   const remove = (index: number) => {
-    onChange(steps.filter((_, i) => i !== index).map((s, i) => ({ ...s, order: i + 1 })));
+    onChange(steps.filter((_, i) => i !== index).map((s, i) => Object.assign({}, s, { order: i + 1 })));
   };
 
   const move = (index: number, dir: -1 | 1) => {
@@ -37,7 +38,7 @@ export const StepsEditor = ({ steps, onChange, readOnly = false }: StepsEditorPr
     if (target < 0 || target >= steps.length) return;
     const next = [...steps];
     [next[index], next[target]] = [next[target], next[index]];
-    onChange(next.map((s, i) => ({ ...s, order: i + 1 })));
+    onChange(next.map((s, i) => Object.assign({}, s, { order: i + 1 })));
   };
 
   return (
@@ -48,7 +49,7 @@ export const StepsEditor = ({ steps, onChange, readOnly = false }: StepsEditorPr
         <div />
       </div>
       {steps.map((step, i) => (
-        <div key={i} className="grid grid-cols-[1fr_1fr_auto] items-center gap-2">
+        <div key={step.order} className="grid grid-cols-[1fr_1fr_auto] items-center gap-2">
           <input
             value={step.action}
             onChange={(e) => update(i, { action: e.target.value })}

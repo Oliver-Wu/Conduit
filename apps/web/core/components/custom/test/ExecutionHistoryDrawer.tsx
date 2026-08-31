@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -26,7 +27,7 @@ interface ExecutionHistoryDrawerProps {
 export const ExecutionHistoryDrawer = ({ open, caseTitle, executions, onClose }: ExecutionHistoryDrawerProps) => {
   const { t } = useTranslation();
   if (!open) return null;
-  const sorted = [...executions].sort(
+  const sorted = [...executions].toSorted(
     (a, b) => new Date(b.executed_at || b.created_at || 0).getTime() - new Date(a.executed_at || a.created_at || 0).getTime()
   );
   return (

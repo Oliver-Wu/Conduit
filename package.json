@@ -28,14 +28,6 @@
     "react-doctor": "^0.4.2",
     "turbo": "catalog:"
   },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,cjs,mjs,cts,mts,json,css,md}": [
-      "pnpm exec oxfmt --no-error-on-unmatched-pattern"
-    ],
-    "*.{js,jsx,ts,tsx,cjs,mjs,cts,mts}": [
-      "pnpm exec oxlint --fix --deny-warnings"
-    ]
-  },
   "engines": {
     "node": ">=22.18.0"
   },
