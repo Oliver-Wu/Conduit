@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -47,7 +48,7 @@ export const SkillsView = observer(({ workspaceSlug, projectId }: SkillsViewProp
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600"
+          className="rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80"
         >
           {t("resource.newMemberSkill")}
         </button>
@@ -70,8 +71,9 @@ export const SkillsView = observer(({ workspaceSlug, projectId }: SkillsViewProp
                 <div className="flex items-center gap-0.5">
                   {Array.from({ length: 5 }).map((_, idx) => (
                     <span
+                      // eslint-disable-next-line react/no-array-index-key -- fixed 5-dot rating; items have no identity
                       key={idx}
-                      className={`h-2 w-2 rounded-full ${idx < s.proficiency ? "bg-primary-500" : "bg-surface-3"}`}
+                      className={`h-2 w-2 rounded-full ${idx < s.proficiency ? "bg-accent-primary" : "bg-surface-3"}`}
                     />
                   ))}
                 </div>
@@ -141,7 +143,7 @@ export const SkillsView = observer(({ workspaceSlug, projectId }: SkillsViewProp
               <button
                 type="button"
                 onClick={onSubmit}
-                className="rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600"
+                className="rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80"
               >
                 {t("test.create")}
               </button>

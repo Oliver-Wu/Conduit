@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -58,7 +59,7 @@ export const MatrixView = observer(({ workspaceSlug, projectId }: MatrixViewProp
             });
             setOpen(true);
           }}
-          className="rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600"
+          className="rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80"
         >
           {t("resource.newMemberSkill")}（{t("resource.allocationPct")}）
         </button>
@@ -117,7 +118,7 @@ export const MatrixView = observer(({ workspaceSlug, projectId }: MatrixViewProp
               <button
                 type="button"
                 onClick={onSubmit}
-                className="rounded bg-primary-500 px-3 py-1.5 text-xs text-white hover:bg-primary-600"
+                className="rounded bg-accent-primary px-3 py-1.5 text-xs text-on-color hover:bg-accent-primary/80"
               >
                 {t("test.save")}
               </button>

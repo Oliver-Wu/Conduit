@@ -53,6 +53,7 @@
     "mobx-react": "catalog:",
     "mobx-utils": "catalog:",
     "next-themes": "catalog:",
+    "path-browserify": "^1.0.1",
     "react": "catalog:",
     "react-color": "catalog:",
     "react-dom": "catalog:",
@@ -69,6 +70,7 @@
     "serve": "catalog:",
     "smooth-scroll-into-view-if-needed": "catalog:",
     "swr": "catalog:",
+    "url": "^0.11.4",
     "use-font-face-observer": "catalog:",
     "uuid": "catalog:"
   },

@@ -14,10 +14,8 @@ from .user import urlpatterns as user_patterns
 from .work_item import urlpatterns as work_item_patterns
 from .invite import urlpatterns as invite_patterns
 from .sticky import urlpatterns as sticky_patterns
-# 自研模块：测试管理 / 资源管理 / 集成（Jenkins）
+# 自研模块：测试管理
 from .testmanagement import urlpatterns as testmanagement_patterns
-from .resource import urlpatterns as resource_patterns
-from .integrations import urlpatterns as integrations_patterns
 
 urlpatterns = [
     *asset_patterns,
@@ -33,6 +31,4 @@ urlpatterns = [
     *invite_patterns,
     *sticky_patterns,
     *testmanagement_patterns,
-    *resource_patterns,
-    *integrations_patterns,
 ]
